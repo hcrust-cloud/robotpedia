@@ -13,7 +13,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- Profesionální CSS styling (Clean Corporate Look) ---
+# --- Profesionální CSS styling ---
 st.markdown("""
 <style>
     /* Základní úprava pozadí a písma */
@@ -93,14 +93,8 @@ st.markdown("""
 STORAGE_DIR = "manuals"
 KNOWN_BRANDS = ["CLOOS", "FANUC", "IGM", "KUKA"]
 
-# --- DIAGNOSTIKA (přidejte přesně sem) ---
-st.warning("🔍 **DIAGNOSTIKA SLOŽEK:**")
-if os.path.exists(STORAGE_DIR):
-    st.write(f"Složka `{STORAGE_DIR}` existuje.")
-    st.write("Obsah složky:", os.listdir(STORAGE_DIR))
-else:
-    st.error(f"Složka `{STORAGE_DIR}` na serveru NEEXISTUJE!")
-# ------------------------------------------
+if not os.path.exists(STORAGE_DIR):
+    os.makedirs(STORAGE_DIR)
 
 # --- Pomocné funkce ---
 @st.cache_data(show_spinner=False)
@@ -116,7 +110,6 @@ def extract_text_from_pdfs(storage_path):
             for file in os.listdir(brand_path):
                 if file.lower().endswith(".pdf"):
                     pdf_path = os.path.join(brand_path, file)
-                    print(f"Načítám PDF: {file}...")
                     try:
                         doc = fitz.open(pdf_path)
                         for page_num in range(len(doc)):
@@ -136,7 +129,6 @@ def extract_text_from_pdfs(storage_path):
                         doc.close()
                     except Exception as e:
                         print(f"Chyba při otevírání souboru {file}: {e}")
-    print(f"Celkem načteno {len(documents)} stran.")
     return documents
 
 def highlight_keywords(text, query):
