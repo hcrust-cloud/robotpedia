@@ -93,8 +93,14 @@ st.markdown("""
 STORAGE_DIR = "manuals"
 KNOWN_BRANDS = ["CLOOS", "FANUC", "IGM", "KUKA"]
 
-if not os.path.exists(STORAGE_DIR):
-    os.makedirs(STORAGE_DIR)
+# --- DIAGNOSTIKA (přidejte přesně sem) ---
+st.warning("🔍 **DIAGNOSTIKA SLOŽEK:**")
+if os.path.exists(STORAGE_DIR):
+    st.write(f"Složka `{STORAGE_DIR}` existuje.")
+    st.write("Obsah složky:", os.listdir(STORAGE_DIR))
+else:
+    st.error(f"Složka `{STORAGE_DIR}` na serveru NEEXISTUJE!")
+# ------------------------------------------
 
 # --- Pomocné funkce ---
 @st.cache_data(show_spinner=False)
